@@ -57,6 +57,16 @@ export GEMINI_API_KEY="your_gemini_api_key_here"
 export OPENAI_API_KEY="your_openai_api_key_here"
 ```
 
+For Windows PowerShell:
+
+```powershell
+# For Google Gemini (default provider)
+$env:GEMINI_API_KEY="your_gemini_api_key_here"
+
+# For OpenAI
+$env:OPENAI_API_KEY="your_openai_api_key_here"
+```
+
 ```bash
 python run.py -i <path_to_data_folder> -c <path_to_config_file> -o <path_to_output_folder>
 ```
@@ -101,6 +111,18 @@ python run.py -i ./datasets/steel_plate_defect -c configs/openai_config.yaml
 ```
 
 The execution of the aforementioned commands will initiate the AutoML pipeline for the dataset situated at `./datasets/steel_plate_defect`. All resulting artifacts will be stored in a newly created directory within the `runs/` folder.
+
+---
+## Repository Setup and Push
+
+If you want to push this project to GitHub, use the PowerShell script in the repository root:
+
+```powershell
+.\push_to_github.ps1
+```
+
+The script initializes a Git repository (if needed), sets the remote to `https://github.com/iSE-UET-VNU/iML-.git`, creates an initial commit, and pushes to the `main` branch.
+If the remote repository already contains commits, the script will fetch and merge `origin/main` (allowing unrelated histories if necessary) before pushing.
 
 ### Multi-Iteration AutoML (Advanced)
 
