@@ -113,17 +113,6 @@ python run.py -i ./datasets/steel_plate_defect -c configs/openai_config.yaml
 The execution of the aforementioned commands will initiate the AutoML pipeline for the dataset situated at `./datasets/steel_plate_defect`. All resulting artifacts will be stored in a newly created directory within the `runs/` folder.
 
 ---
-## Repository Setup and Push
-
-If you want to push this project to GitHub, use the PowerShell script in the repository root:
-
-```powershell
-.\push_to_github.ps1
-```
-
-The script initializes a Git repository (if needed), sets the remote to `https://github.com/iSE-UET-VNU/iML-.git`, creates an initial commit, and pushes to the `main` branch.
-If the remote repository already contains commits, the script will fetch and merge `origin/main` (allowing unrelated histories if necessary) before pushing.
-
 ### Multi-Iteration AutoML (Advanced)
 
 The **Multi-Iteration AutoML** mode is an advanced feature that automatically generates and compares **3 different solution approaches** for your ML problem:
@@ -248,32 +237,3 @@ The operational methodology of `iML` is characterized by a structured, multi-sta
 The resultant directory structure, formatted as `runs/run_<timestamp>_<uuid>/`, serves as a direct artifact of this procedural workflow, wherein each subdirectory and file meticulously logs the state of the system at every discrete step.
 
 ---
-## Troubleshooting
-
-### Common Issues
-
-1. **API Key Not Found Error**:
-   ```
-   ValueError: Gemini API key not found in environment
-   ```
-   **Solution**: Ensure you have exported the correct API key using one of the methods above.
-
-2. **Invalid API Key Error**:
-   ```
-   Error fetching Gemini models: Invalid API key
-   ```
-   **Solution**: Verify your API key is correct and has proper permissions.
-
-3. **Missing Dependencies**:
-   ```
-   ImportError: No module named 'langchain_google_genai'
-   ```
-   **Solution**: Install all dependencies: `pip install -r requirements.txt`
-
-### Getting API Keys
-
-* **Google Gemini**: Visit [Google AI Studio](https://aistudio.google.com/app/apikey)
-* **OpenAI**: Visit [OpenAI Platform](https://platform.openai.com/api-keys)
-* **Anthropic**: Visit [Anthropic Console](https://console.anthropic.com/)
-* **Azure OpenAI**: Contact your Azure administrator
-* **AWS Bedrock**: Configure through AWS IAM
